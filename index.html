@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planning RedBee – installation</title>
+<style>
+  :root {
+    --bg: #f5f5f7; --card: #fff; --text: #1d1d1f; --muted: #6e6e73;
+    --accent: #c8102e; --accent-ink: #fff; --line: #e3e3e8; --ok: #1f8a4c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #000; --card: #1c1c1e; --text: #f5f5f7; --muted: #a1a1a6; --line: #38383a; --accent: #ff4d5e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 28px; margin: 8px 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 20px; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+  .tabs button { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--card); color: var(--text); font: inherit; font-weight: 600; }
+  .tabs button[aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .step { background: var(--card); border-radius: 16px; padding: 16px 18px; margin: 0 0 12px;
+    border: 1px solid var(--line); }
+  .step h2 { font-size: 18px; margin: 0 0 8px; display: flex; gap: 10px; align-items: center; }
+  .num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+    color: var(--accent-ink); font-size: 14px; display: grid; place-items: center; }
+  .step p, .step li { margin: 6px 0; }
+  .step ol, .step ul { padding-left: 22px; margin: 6px 0; }
+  .btn { display: inline-block; margin: 8px 8px 4px 0; padding: 12px 18px; border-radius: 12px;
+    background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none;
+    border: 0; font-size: 17px; font-family: inherit; }
+  .btn.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .done { color: var(--ok); font-weight: 600; display: none; }
+  .done.show { display: inline; }
+  .note { font-size: 15px; color: var(--muted); }
+  b.ui { font-weight: 600; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 12px 18px; margin: 0 0 12px; }
+  summary { font-weight: 600; cursor: pointer; }
+  [hidden] { display: none !important; }
+  footer { color: var(--muted); font-size: 14px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Planning RedBee</h1>
+  <p class="lead">Ton planning OptiWeb, synchronisé automatiquement avec le calendrier de ton téléphone. Les changements de dernière minute te sont signalés par une notification.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-ios" aria-selected="true">iPhone</button>
+    <button role="tab" id="tab-android" aria-selected="false">Android</button>
+  </div>
+
+  <!-- ================= iPhone ================= -->
+  <section id="ios">
+    <div class="step">
+      <h2><span class="num">1</span>Installer Scriptable</h2>
+      <p>Application gratuite qui fait tourner la synchro sur ton iPhone.</p>
+      <a class="btn" href="https://apps.apple.com/app/scriptable/id1405459188">Ouvrir l'App Store</a>
+      <p class="note">Ouvre-la une fois après l'installation, puis reviens ici.</p>
+    </div>
+
+    <div class="step">
+      <h2><span class="num">2</span>Installer la synchro</h2>
+      <ol>
+        <li>Copie le code d'installation :<br>
+          <button class="btn" id="copy">Copier le code</button>
+          <span class="done" id="copied">✓ Copié</span></li>
+        <li>Ouvre un nouveau script dans Scriptable :<br>
+          <a class="btn secondary" href="scriptable:///add">Nouveau script Scriptable</a></li>
+        <li>Touche la zone vide, choisis <b class="ui">Coller</b>, puis le bouton <b class="ui">▶︎</b> en bas à droite.</li>
+      </ol>
+      <p class="note">L'installateur télécharge deux scripts depuis cette page : <i>Planning RedBee</i> (la synchro) et <i>Planning RedBee – réglages</i>. Il s'ouvre ensuite tout seul sur les réglages.</p>
+    </div>
+
+    <div class="step">
+      <h2><span class="num">3</span>Tes identifiants OptiWeb</h2>
+      <p>Les réglages te demandent ton identifiant et ton mot de passe OptiWeb, les vérifient, puis te posent deux questions (noms des vacations, absences).</p>
+      <p>Si iOS demande l'accès au <b class="ui">Calendrier</b>, choisis <b class="ui">Autoriser l'accès complet</b>.</p>
+    </div>
+
+    <div class="step" id="raccourci">
+      <h2><span class="num">4</span>Le raccourci « OptiWeb »</h2>
+      <div id="shortcut-link" hidden>
+        <a class="btn" id="shortcut-btn" href="#">Ajouter le raccourci</a>
+        <p class="note">Puis touche <b class="ui">Ajouter un raccourci</b>.</p>
+      </div>
+      <div id="shortcut-manual">
+        <p>Dans l'app <b class="ui">Raccourcis</b>, onglet <b class="ui">Raccourcis</b>, touche <b class="ui">+</b> :</p>
+        <ol>
+          <li>Ajoute l'action <b class="ui">Run Script</b> (Scriptable) et choisis le script <b class="ui">Planning RedBee</b>. Touche la flèche : <b class="ui">Allow Long Running</b> désactivé.</li>
+          <li>Ajoute l'action <b class="ui">Afficher la notification</b>. Touche le texte et choisis la variable <b class="ui">Script Result</b> (parfois traduite à tort « Taille du fichier »). Laisse le titre vide.</li>
+          <li>Nomme le raccourci <b class="ui">OptiWeb</b> (en haut).</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step">
+      <h2><span class="num">5</span>Synchro à l'ouverture de Calendrier</h2>
+      <p>Dans l'app <b class="ui">Raccourcis</b>, onglet <b class="ui">Automatisation</b>, touche <b class="ui">+</b> :</p>
+      <ol>
+        <li><b class="ui">App</b> → choisis <b class="ui">Calendrier</b> → coche <b class="ui">Est ouverte</b>.</li>
+        <li>Choisis <b class="ui">Exécuter immédiatement</b> et désactive <b class="ui">Me notifier lors de l'exécution</b>.</li>
+        <li>Action : <b class="ui">Exécuter le raccourci</b> → <b class="ui">OptiWeb</b>.</li>
+      </ol>
+      <p>Ouvre Calendrier : quelques secondes plus tard, la bannière <b>« Calendrier RedBee à jour »</b> apparaît et ton planning est dans le calendrier <b>Planning RedBee</b>. 🎉</p>
+    </div>
+
+    <details>
+      <summary>Facultatif : synchros à heures fixes</summary>
+      <p>Pour être prévenu d'un changement même sans ouvrir Calendrier : <b class="ui">Automatisation</b> → <b class="ui">+</b> → <b class="ui">Heure de la journée</b> (par ex. 7h, 12h, 17h, 22h), <b class="ui">Exécuter immédiatement</b>, action <b class="ui">Exécuter le raccourci</b> → <b class="ui">OptiWeb</b>.</p>
+    </details>
+
+    <details>
+      <summary>Renommer les vacations</summary>
+      <p>Dans Scriptable, lance <i>Planning RedBee – réglages</i> → <b class="ui">Noms des vacations</b>. Tu y vois tous les intitulés OptiWeb déjà rencontrés (passés et à venir) et le nom affiché pour chacun. Touche-en un pour écrire ton propre nom ; <b>(horaires)</b> y insère l'horaire réel, par ex. <i>TRP FR - (horaires)</i> → « TRP FR - 05h35-13h00 ».</p>
+      <p>Quand une vacation jamais vue apparaît, la notification te le signale.</p>
+      <p class="note">Accès rapide : dans Scriptable, appui long sur <i>Planning RedBee – réglages</i> → <b class="ui">Ajouter à l'écran d'accueil</b>.</p>
+    </details>
+
+    <details>
+      <summary>Mot de passe changé, mise à jour, désinstallation</summary>
+      <ul>
+        <li><b>Mot de passe OptiWeb changé :</b> la synchro se met en pause après le premier refus (pour ne pas bloquer ton compte) et une notification te prévient. Lance <i>Planning RedBee – réglages</i> dans Scriptable et saisis le nouveau.</li>
+        <li><b>Mettre à jour :</b> relance le script d'installation dans Scriptable.</li>
+        <li><b>Tout arrêter :</b> <i>Planning RedBee – réglages</i> → <b class="ui">Tout effacer de cet iPhone</b>, puis supprime l'automatisation et, si tu veux, le calendrier Planning RedBee.</li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ================= Android ================= -->
+  <section id="android" hidden>
+    <div class="step">
+      <h2>Bientôt disponible</h2>
+      <p>La version Android (une petite application à installer) est en préparation.</p>
+    </div>
+  </section>
+
+  <details open>
+    <summary>Et mon mot de passe ?</summary>
+    <ul>
+      <li>Il est rangé dans le <b>trousseau chiffré de ton téléphone</b>, et nulle part ailleurs.</li>
+      <li>Il n'est envoyé <b>qu'au site OptiWeb</b> (planning.fr.redbeemedia.com), en HTTPS, exactement comme quand tu te connectes toi-même. Aucun autre serveur, ni l'auteur de l'outil, ne le reçoit.</li>
+      <li>Le code des scripts est lisible dans Scriptable. Installe-les uniquement depuis cette page.</li>
+      <li>Outil personnel non officiel, sans lien avec Red Bee Media ni avec l'éditeur d'OptiWeb.</li>
+    </ul>
+  </details>
+
+  <footer>Planning RedBee · synchro OptiWeb → Calendrier</footer>
+</main>
+
+<script>
+  // Lien iCloud du raccourci « OptiWeb » (vide = instructions manuelles)
+  const SHORTCUT_URL = ""
+
+  const base = location.href.replace(/[#?].*$/, "").replace(/[^/]*$/, "")
+  let installer = null
+  fetch("installateur.js", { cache: "no-store" })
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(t => { installer = t.replace("__SITE__", base) })
+    .catch(() => {})
+
+  document.getElementById("copy").addEventListener("click", async () => {
+    if (!installer) { alert("Le code n'est pas encore chargé : vérifie ta connexion et réessaie."); return }
+    try {
+      await navigator.clipboard.writeText(installer)
+    } catch (e) {
+      const ta = document.createElement("textarea")
+      ta.value = installer; document.body.appendChild(ta); ta.select()
+      document.execCommand("copy"); ta.remove()
+    }
+    document.getElementById("copied").classList.add("show")
+  })
+
+  if (SHORTCUT_URL) {
+    document.getElementById("shortcut-btn").href = SHORTCUT_URL
+    document.getElementById("shortcut-link").hidden = false
+    document.getElementById("shortcut-manual").hidden = true
+  }
+
+  const tabs = { ios: document.getElementById("tab-ios"), android: document.getElementById("tab-android") }
+  function show(which) {
+    for (const k in tabs) {
+      tabs[k].setAttribute("aria-selected", String(k === which))
+      document.getElementById(k).hidden = k !== which
+    }
+  }
+  tabs.ios.onclick = () => show("ios")
+  tabs.android.onclick = () => show("android")
+  if (/android/i.test(navigator.userAgent)) show("android")
+</script>
+</body>
+</html>
