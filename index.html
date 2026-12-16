@@ -134,17 +134,54 @@
   <!-- ================= Android ================= -->
   <section id="android" hidden>
     <div class="step">
-      <h2>Bientôt disponible</h2>
-      <p>La version Android (une petite application à installer) est en préparation.</p>
+      <h2><span class="num">1</span>Télécharger l'application</h2>
+      <p>Pour Android 8 et plus. L'app n'est pas sur le Play Store : elle s'installe depuis cette page.</p>
+      <a class="btn" href="android/planning-redbee.apk" download>Télécharger Planning RedBee</a>
+      <p class="note">Version <span id="apk-version">1.0</span> · environ 0,3 Mo</p>
     </div>
+
+    <div class="step">
+      <h2><span class="num">2</span>L'installer</h2>
+      <ol>
+        <li>Ouvre le fichier téléchargé (notification de téléchargement, ou app <b class="ui">Fichiers</b> → Téléchargements).</li>
+        <li>Si Android bloque l'installation : touche <b class="ui">Paramètres</b> et active <b class="ui">Autoriser cette source</b>, puis reviens en arrière.</li>
+        <li>Touche <b class="ui">Installer</b>. Si Play Protect affiche « Application non reconnue », touche <b class="ui">Plus d'infos</b> → <b class="ui">Installer quand même</b> (c'est normal pour une app hors Play Store).</li>
+      </ol>
+    </div>
+
+    <div class="step">
+      <h2><span class="num">3</span>Se connecter</h2>
+      <ol>
+        <li>Ouvre <b>Planning RedBee</b> et saisis ton identifiant et ton mot de passe OptiWeb.</li>
+        <li>Autorise l'accès à l'<b class="ui">Agenda</b> et aux <b class="ui">notifications</b>.</li>
+        <li>Sur l'écran de batterie, touche <b class="ui">Autoriser</b> : la synchro pourra tourner toute seule, environ toutes les heures.</li>
+      </ol>
+      <p>Ton planning arrive dans l'agenda <b>Planning RedBee</b>. Dans Google Agenda, s'il n'apparaît pas : menu <b class="ui">☰</b> → coche <b class="ui">Planning RedBee</b>. 🎉</p>
+    </div>
+
+    <details>
+      <summary>Xiaomi, Huawei, Oppo, OnePlus… synchro qui ne se fait pas</summary>
+      <p>Certaines marques arrêtent les applis en arrière-plan. Dans les réglages du téléphone, ouvre l'app Planning RedBee et active le <b>démarrage automatique</b> et l'absence de restriction de batterie. Le site <a href="https://dontkillmyapp.com/">dontkillmyapp.com</a> donne la marche à suivre pour chaque marque.</p>
+      <p>Dans tous les cas, ouvrir l'app Planning RedBee lance une synchro.</p>
+    </details>
+
+    <details>
+      <summary>Renommer les vacations, mot de passe changé, mises à jour</summary>
+      <ul>
+        <li><b>Noms des vacations :</b> dans l'app, touche une vacation pour choisir son nom ; <b>(horaires)</b> y insère l'horaire réel. Une vacation jamais vue est signalée par une notification.</li>
+        <li><b>Mot de passe OptiWeb changé :</b> la synchro se met en pause après le premier refus (pour ne pas bloquer ton compte) ; ouvre l'app et saisis le nouveau.</li>
+        <li><b>Mise à jour :</b> une notification te prévient ; télécharge la nouvelle version ici et installe-la par-dessus (tes réglages sont conservés).</li>
+        <li><b>Tout arrêter :</b> dans l'app, <b class="ui">Tout effacer de ce téléphone</b>, puis désinstalle-la.</li>
+      </ul>
+    </details>
   </section>
 
   <details open>
     <summary>Et mon mot de passe ?</summary>
     <ul>
-      <li>Il est rangé dans le <b>trousseau chiffré de ton téléphone</b>, et nulle part ailleurs.</li>
+      <li>Il est rangé <b>chiffré sur ton téléphone</b> (trousseau de l'iPhone, Keystore d'Android), et nulle part ailleurs. Il est exclu des sauvegardes.</li>
       <li>Il n'est envoyé <b>qu'au site OptiWeb</b> (planning.fr.redbeemedia.com), en HTTPS, exactement comme quand tu te connectes toi-même. Aucun autre serveur, ni l'auteur de l'outil, ne le reçoit.</li>
-      <li>Le code des scripts est lisible dans Scriptable. Installe-les uniquement depuis cette page.</li>
+      <li>Installe les scripts et l'application uniquement depuis cette page. Empreinte du certificat de l'app Android (SHA-256) : <code style="word-break:break-all;font-size:12px">35:94:b1:c8:7b:1b:1d:a7:33:0b:87:e4:32:27:17:69:f2:c2:91:d5:70:2e:52:8d:9f:e6:6c:10:19:8c:2b:21</code></li>
       <li>Outil personnel non officiel, sans lien avec Red Bee Media ni avec l'éditeur d'OptiWeb.</li>
     </ul>
   </details>
