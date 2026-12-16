@@ -264,6 +264,8 @@ function keepCookies(req) {
 
 async function http(path, form) {
   const req = new Request(BASE + path)
+  // redirections acceptées seulement vers OptiWeb, en HTTPS (cookie et mot de passe ne partent jamais ailleurs)
+  req.onRedirect = r => r.url.startsWith(BASE + "/") || r.url.startsWith(BASE + ";") ? r : null
   req.timeoutInterval = 30
   req.headers = { "User-Agent": "Mozilla/5.0 (iPhone) optiweb-sync" }
   const ck = Object.entries(cookies).map(([k, v]) => `${k}=${v}`).join("; ")

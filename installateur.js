@@ -20,6 +20,7 @@ async function main() {
   for (const [src, dst] of Object.entries(FILES)) {
     const req = new Request(`${SITE}scripts/${src}?t=${Date.now()}`)
     req.timeoutInterval = 30
+    req.onRedirect = r => r.url.startsWith(SITE) ? r : null   // jamais ailleurs que sur la page officielle
     const code = await req.loadString()
     // garde-fou : on n'installe qu'un script complet qui parle uniquement à OptiWeb
     if (req.response.statusCode !== 200 || !code.includes('const BASE = "https://planning.fr.redbeemedia.com/opti_prod"'))
